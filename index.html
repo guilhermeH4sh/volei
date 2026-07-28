@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SpikeClub - App de Gestão de Vôlei </title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-mode">
+
+  <!-- Desktop Wrapper / Device Frame Wrapper -->
+  <div class="app-viewport-wrapper">
+    
+    <!-- Top Bar Toolbar -->
+    <header class="preview-toolbar">
+      <div class="toolbar-brand">
+        <svg class="volleyball-icon-mini" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#00A859" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 2a10 10 0 0 0 0 20"></path>
+          <path d="M2 12a10 10 0 0 1 20 0"></path>
+        </svg>
+        <span>Volei</span>
+      </div>
+      
+      <div class="toolbar-controls">
+        <button id="role-toggle-btn" class="role-badge-btn" onclick="toggleUserRole()">
+          <span class="role-indicator player-mode">Jogador</span>
+          <span class="switch-hint">(Clique p/ alternar Admin)</span>
+        </button>
+
+        <button class="device-toggle-btn" onclick="toggleDeviceFrame()">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="2" width="14" height="20" rx="3"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"></line>
+          </svg>
+          <span id="frame-toggle-text">Modo Mobile Shell</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Device Container -->
+    <main class="mobile-frame" id="mobile-frame">
+      
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- App Header -->
+      <header class="app-header" id="app-header">
+        <div class="header-left">
+          <button id="back-btn" class="icon-btn hidden" onclick="goBackScreen()">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none">
+              <path d="M15 18l-6-6 6-6"></path>
+            </svg>
+          </button>
+          <div class="app-brand" id="header-brand">
+            <div class="ball-logo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#00A859" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z"></path>
+              </svg>
+            </div>
+            <span class="brand-name">SpikeClub</span>
+          </div>
+          <h1 id="screen-title" class="screen-title hidden">Ranking Geral</h1>
+        </div>
+
+        <div class="header-right">
+          <div id="admin-header-badge" class="admin-badge hidden" onclick="switchTab('admin')">
+            <span>ADMIN</span>
+          </div>
+          <button class="header-avatar-btn" onclick="switchTab('perfil')" title="Ir para o Perfil">
+            <img id="header-user-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" alt="Avatar" class="avatar-img">
+            <span class="status-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- App Screens Container -->
+      <div class="screen-container" id="screen-container">
+        
+        <!-- TELA 1 — HOME -->
+        <section id="screen-home" class="screen-view active">
+          <!-- Card de Ranking Resumido (Top 3) -->
+          <div class="card ranking-summary-card">
+            <div class="card-header-flex">
+              <div class="section-tag">
+                <span class="fire-icon">🔥</span>
+                <h2>Top Jogadores da Semana</h2>
+              </div>
+              <button class="link-btn" onclick="switchTab('ranking')">Ver completo ›</button>
+            </div>
+
+            <div class="podium-horizontal">
+              <div class="podium-item place-2" onclick="openPlayerModal('Lucas Silva')">
+                <div class="avatar-podium-wrapper silver">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80" class="podium-avatar">
+                  <span class="podium-badge">2º</span>
+                </div>
+                <span class="podium-name">Lucas</span>
+                <span class="podium-pts">340 <small>pts</small></span>
+              </div>
+
+              <div class="podium-item place-1" onclick="openPlayerModal('Gabriel Ramos')">
+                <div class="crown-icon">👑</div>
+                <div class="avatar-podium-wrapper gold">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80" class="podium-avatar">
+                  <span class="podium-badge">1º</span>
+                </div>
+                <span class="podium-name">Gabriel</span>
+                <span class="podium-pts gold-text">425 <small>pts</small></span>
+              </div>
+
+              <div class="podium-item place-3" onclick="openPlayerModal('Bruno Costa')">
+                <div class="avatar-podium-wrapper bronze">
+                  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80" class="podium-avatar">
+                  <span class="podium-badge">3º</span>
+                </div>
+                <span class="podium-name">Bruno</span>
+                <span class="podium-pts">310 <small>pts</small></span>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary btn-block mt-12" onclick="switchTab('ranking')">
+              🏆 Ver Ranking Completo
+            </button>
+          </div>
+
+          <!-- Card de Próximo Jogo -->
+          <div class="card next-game-card">
+            <div class="card-tag">PRÓXIMA SESSÃO</div>
+            <div class="game-info-main">
+              <div class="date-badge">
+                <span class="day">QUI</span>
+                <span class="num">30</span>
+                <span class="month">JUL</span>
+              </div>
+              <div class="game-details">
+                <h3 class="game-title">Treino & Rachão Noturno</h3>
+                <p class="game-meta">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  20:00 - 22:30
+                </p>
+                <p class="game-meta">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  Arena Vôlei Sorocaba • Quadra 1
+                </p>
+              </div>
+            </div>
+
+            <div class="presence-summary">
+              <div class="avatar-stack">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&auto=format&fit=crop&q=80">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80">
+                <span class="avatar-count">+8</span>
+              </div>
+              <span class="confirmed-count-text"><strong>12 confirmados</strong> de 16 vagas</span>
+            </div>
+
+            <button id="home-presence-btn" class="btn btn-primary btn-block mt-16" onclick="togglePresence('home-presence-btn')">
+              <span class="btn-text">Confirmar Presença</span>
+              <svg class="check-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
+          </div>
+
+          <!-- Feed de Posts -->
+          <div class="feed-section">
+            <div class="section-title-bar">
+              <h2>Feed da Galera</h2>
+              <span class="feed-subtext">Resenha e destaques</span>
+            </div>
+
+            <div class="feed-list" id="feed-list">
+              <article class="card post-card">
+                <div class="post-header">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80" class="post-avatar">
+                  <div class="post-author-info">
+                    <span class="author-name">Gabriel Ramos</span>
+                    <span class="author-tag">@gabriel_voley • Ponteiro</span>
+                  </div>
+                  <span class="post-time">há 2h</span>
+                </div>
+                <p class="post-text">Aquele ace na linha no último set! Que jogo sensacional ontem, valeu demais time! 🏐⚡ 🚀</p>
+                <div class="post-image-wrapper">
+                  <img src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?w=800&auto=format&fit=crop&q=80" class="post-img">
+                </div>
+                <div class="post-footer">
+                  <button class="like-btn" onclick="toggleLike(this)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="like-count">14</span>
+                  </button>
+                  <span class="comment-count-text">💬 3 comentários</span>
+                </div>
+              </article>
+
+              <article class="card post-card">
+                <div class="post-header">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" class="post-avatar">
+                  <div class="post-author-info">
+                    <span class="author-name">Mariana Lima (Você)</span>
+                    <span class="author-tag">@mari_voley • Levantadora</span>
+                  </div>
+                  <span class="post-time">há 5h</span>
+                </div>
+                <p class="post-text">Presença já confirmada pro jogo de quinta! Quem vem pro rachão de aquecimento antes?</p>
+                <div class="post-footer">
+                  <button class="like-btn liked" onclick="toggleLike(this)">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    <span class="like-count">9</span>
+                  </button>
+                  <span class="comment-count-text">💬 5 comentários</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <button class="fab-btn" onclick="openNewPostModal()" title="Criar Novo Post">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </section>
+
+        <!-- TELA 2 — RANKING COMPLETO -->
+        <section id="screen-ranking" class="screen-view">
+          <div class="podium-full-container">
+            <h2 class="section-title text-center">🏆 Pódio Temporada Julho</h2>
+            
+            <div class="podium-stage">
+              <div class="stage-col col-2">
+                <div class="stage-avatar-wrapper silver">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80">
+                  <span class="badge-number">2</span>
+                </div>
+                <span class="stage-name">Lucas Silva</span>
+                <span class="stage-role">Oposto</span>
+                <span class="stage-score">340 pts</span>
+                <div class="stage-pillar p-2"></div>
+              </div>
+
+              <div class="stage-col col-1">
+                <div class="crown-animated">👑</div>
+                <div class="stage-avatar-wrapper gold glow-effect">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80">
+                  <span class="badge-number">1</span>
+                </div>
+                <span class="stage-name">Gabriel Ramos</span>
+                <span class="stage-role">Ponteiro</span>
+                <span class="stage-score gold-text">425 pts</span>
+                <div class="stage-pillar p-1"></div>
+              </div>
+
+              <div class="stage-col col-3">
+                <div class="stage-avatar-wrapper bronze">
+                  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80">
+                  <span class="badge-number">3</span>
+                </div>
+                <span class="stage-name">Bruno Costa</span>
+                <span class="stage-role">Central</span>
+                <span class="stage-score">310 pts</span>
+                <div class="stage-pillar p-3"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ranking-list-container">
+            <div class="list-header">
+              <span>Posição & Jogador</span>
+              <span>Pontos</span>
+            </div>
+
+            <div class="ranking-vertical-list" id="ranking-list">
+              <div class="ranking-item">
+                <span class="rank-num">4</span>
+                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100" class="rank-avatar">
+                <div class="rank-info">
+                  <span class="rank-name">Camila Torres</span>
+                  <span class="badge-position">Líbero</span>
+                </div>
+                <span class="rank-pts-value">295</span>
+              </div>
+
+              <div class="ranking-item current-user-row">
+                <span class="rank-num my-rank">5</span>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" class="rank-avatar">
+                <div class="rank-info">
+                  <div class="name-with-you">
+                    <span class="rank-name">Mariana Lima</span>
+                    <span class="you-badge">VOCÊ</span>
+                  </div>
+                  <span class="badge-position">Levantadora</span>
+                </div>
+                <span class="rank-pts-value highlight-score">280</span>
+              </div>
+
+              <div class="ranking-item">
+                <span class="rank-num">6</span>
+                <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100" class="rank-avatar">
+                <div class="rank-info">
+                  <span class="rank-name">Rafael Santos</span>
+                  <span class="badge-position">Ponteiro</span>
+                </div>
+                <span class="rank-pts-value">265</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TELA 3 — PERFIL -->
+        <section id="screen-perfil" class="screen-view">
+          <div class="profile-header-banner">
+            <div class="banner-gradient"></div>
+            <div class="avatar-edit-wrapper">
+              <img id="profile-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" class="profile-avatar-lg">
+              <button class="edit-photo-btn" onclick="openEditProfileModal()">📷</button>
+            </div>
+          </div>
+
+          <div class="profile-ident text-center">
+            <h2 id="profile-user-name" class="profile-name">Mariana Lima</h2>
+            <p id="profile-user-handle" class="profile-handle">@mari_voley</p>
+            
+            <div class="profile-badges">
+              <span id="profile-user-role" class="badge-position lg">Levantadora</span>
+              <span class="badge-streak">🔥 Streak: 6 jogos</span>
+            </div>
+
+            <div class="score-display">
+              <span class="score-num" id="profile-total-pts">280</span>
+              <span class="score-label">PONTOS TOTAIS</span>
+            </div>
+
+            <button class="btn btn-secondary btn-edit-profile" onclick="openEditProfileModal()">
+              ✏️ Editar Perfil
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-icon">🏐</span>
+              <span class="stat-value">18</span>
+              <span class="stat-label">Total de Jogos</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">✅</span>
+              <span class="stat-value">94%</span>
+              <span class="stat-label">Presença</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">⚡</span>
+              <span class="stat-value">+85</span>
+              <span class="stat-label">Pontos Mês</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">🏅</span>
+              <span class="stat-value">5º</span>
+              <span class="stat-label">Posição Ranking</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TELA 4 — CONFIRMAÇÃO DE PRESENÇA -->
+        <section id="screen-presenca" class="screen-view">
+          <div class="presenca-header">
+            <h2>Próximas Sessões</h2>
+            <p class="subtitle">Confirme sua presença para organização do treino</p>
+          </div>
+
+          <div class="sessions-list" id="sessions-list">
+            <div class="card session-card">
+              <div class="session-status-tag tag-next">PRÓXIMO JOGO</div>
+              
+              <div class="session-date-box">
+                <div class="cal-icon">🗓️</div>
+                <div>
+                  <h3 class="session-title">Quinta-feira • 30 de Julho</h3>
+                  <p class="session-time">⏰ 20:00 às 22:30 (Chegar 15min antes)</p>
+                </div>
+              </div>
+
+              <div class="session-location">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Arena Vôlei Sorocaba • Quadra 1</span>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="confirmed-avatars-bar">
+                <div class="avatar-stack">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100">
+                  <span class="avatar-count">+10</span>
+                </div>
+                <span class="confirmed-label">12 Confirmados</span>
+              </div>
+
+              <button id="session-btn-1" class="btn btn-primary btn-block mt-16" onclick="togglePresence('session-btn-1')">
+                <span class="btn-text">Confirmar Presença</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TELA 5 — PAINEL ADMIN -->
+        <section id="screen-admin" class="screen-view">
+          <div class="admin-top-banner">
+            <div class="admin-banner-content">
+              <span class="admin-shield">🛡️</span>
+              <div>
+                <h2>Painel Administrador</h2>
+                <p>Validação de presenças e controle de pontuação</p>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-outline-gold" onclick="openCreateGameModal()">+ Novo Jogo</button>
+          </div>
+
+          <div class="card admin-section-card">
+            <div class="card-header-flex">
+              <h3 class="section-subtitle">📌 Validação de Presença</h3>
+              <span class="badge-info">30/Jul</span>
+            </div>
+
+            <div class="admin-players-check-list">
+              <div class="admin-player-row">
+                <div class="player-info-meta">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" class="mini-avatar">
+                  <div>
+                    <span class="player-name">Gabriel Ramos</span>
+                    <span class="status-chip confirmed">Confirmou online</span>
+                  </div>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" checked onchange="notifyAdminAction('Presença validada!')">
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span>Home</span>
+        </button>
+
+        <button class="nav-item" id="nav-ranking" onclick="switchTab('ranking')">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+          <span>Ranking</span>
+        </button>
+
+        <button class="nav-item" id="nav-presenca" onclick="switchTab('presenca')">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Presença</span>
+        </button>
+
+        <button class="nav-item" id="nav-perfil" onclick="switchTab('perfil')">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Perfil</span>
+        </button>
+      </nav>
+
+    </main>
+  </div>
+
+  <!-- Modais -->
+  <div id="modal-post" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>✨ Novo Post no Feed</h3>
+        <button class="close-modal-btn" onclick="closeModal('modal-post')">✕</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="new-post-text" placeholder="Escreva sobre o jogo..." rows="4"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-post')">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitNewPost()">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-edit-profile" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>✏️ Editar Perfil</h3>
+        <button class="close-modal-btn" onclick="closeModal('modal-edit-profile')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>Nome</label><input type="text" id="edit-name" value="Mariana Lima"></div>
+        <div class="form-group"><label>Handle</label><input type="text" id="edit-handle" value="@mari_voley"></div>
+        <div class="form-group">
+          <label>Posição</label>
+          <select id="edit-position"><option value="Levantadora" selected>Levantadora</option><option value="Ponteira">Ponteira</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-edit-profile')">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveProfileChanges()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-give-points" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⭐ Atribuir Pontos Manuais</h3>
+        <button class="close-modal-btn" onclick="closeModal('modal-give-points')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-subtitle">Jogador: <strong id="modal-target-player" class="gold-text">Gabriel Ramos</strong></p>
+        <div class="form-group"><label>Pontos (+)</label><input type="number" id="points-amount" value="15"></div>
+        <div class="form-group">
+          <label>Motivo</label>
+          <select id="points-reason"><option value="Destaque da Partida (MVP)">⭐ Destaque (MVP)</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-give-points')">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitPoints()">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-create-game" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📅 Criar Nova Sessão</h3>
+        <button class="close-modal-btn" onclick="closeModal('modal-create-game')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label>Título</label><input type="text" id="game-title-input" value="Treino Semanal"></div>
+        <div class="form-group"><label>Data & Hora</label><input type="text" id="game-date-input" value="Sábado, 05/Ago • 16:00"></div>
+        <div class="form-group"><label>Local</label><input type="text" id="game-location-input" value="Arena Vôlei Sorocaba"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('modal-create-game')">Cancelar</button>
+        <button class="btn btn-primary" onclick="submitCreateGame()">Criar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
